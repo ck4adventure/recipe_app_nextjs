@@ -1,5 +1,3 @@
-'use server'
-
 import { GET_LAST_N_DOUGHS, GET_LAST_N_LEAVENS, GET_LOAFER_LOGS } from "../_lib/sqlQueriesLoafer";
 import { NewDoughButton, NewLeavenButton } from "@/app/_ui/loafer/components";
 import LeavenTable from "../_ui/loafer/leaven_table";

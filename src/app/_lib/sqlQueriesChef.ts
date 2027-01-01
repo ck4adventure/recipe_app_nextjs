@@ -1,4 +1,4 @@
-'use server'
+import 'server-only';
 import { sql } from '@vercel/postgres';
 
 export const GET_ALL_INGRS_FOR_FORM = async () => {

@@ -1,4 +1,5 @@
 'use server';
+import { requireUser } from '@/app/_lib/requireUser';
 // import { query } from '../../../db/index.mjs';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
@@ -13,6 +14,7 @@ import { CREATE_RECIPE, UPDATE_RECIPE, ADD_INGREDIENT_TO_RECIPE, ADD_STEP_TO_REC
 
 // createRecipeAndRedirect takea a title and categoryID and creates the recipe and adds it to the category
 export const createRecipeAndRedirect = async (title: string, categoryID: number, sourceID: number, authorID: number, ingredients: string[], steps: string[], notes: string[]) => {
+	await requireUser()
 	let newRecipeSlug;
 	try {
 		// TODO write validations for incoming data
@@ -49,6 +51,7 @@ export const createRecipeAndRedirect = async (title: string, categoryID: number,
 };
 
 export const updateRecipeAndRedirect = async (recipeID: number, title: string, categoryID: number, sourceID: number, authorID: number, ingredients: string[], steps: string[], notes: string[]) => {
+	await requireUser()
 	// TODO write validations for incoming data
 	let slugrow;
 	try {
@@ -84,6 +87,7 @@ export const updateRecipeAndRedirect = async (recipeID: number, title: string, c
 
 
 export const deleteRecipeAndRedirect = async (recipeID: number) => {
+	await requireUser()
 
 	try {
 		await DELETE_RECIPE_BY_ID(recipeID);
@@ -96,6 +100,7 @@ export const deleteRecipeAndRedirect = async (recipeID: number) => {
 };
 
 export const createAuthorAndRedirect = async (authorName: string, isProfi: boolean) => {
+	await requireUser()
 	let authorID
 	try {
 		const result = await CREATE_AUTHOR(authorName, isProfi)
@@ -108,6 +113,7 @@ export const createAuthorAndRedirect = async (authorName: string, isProfi: boole
 }
 
 export const updateAuthorAndRedirect = async (authorID: number, authorName: string, isProfi: boolean) => {
+	await requireUser()
 	try {
 		const result = await UPDATE_AUTHOR(authorID, authorName, isProfi)
 	} catch (error) {
