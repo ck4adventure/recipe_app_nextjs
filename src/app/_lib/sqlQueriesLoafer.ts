@@ -1,4 +1,4 @@
-'use server'
+import 'server-only';
 import { sql } from '@vercel/postgres';
 
 export const CREATE_LEAVEN = async (water_amt: number, water_temp: number, starter_amt: number, flour_amt: number, start_time: string, start_temp: number) => {

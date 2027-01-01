@@ -13,6 +13,7 @@ import { expect as jestExpect } from '@jest/globals';
 
 jest.mock('../../src/app/_lib/sqlQueriesChef');
 jest.mock('next/cache');
+jest.mock('../../src/app/_lib/requireUser', () => ({ requireUser: jest.fn() }));
 jest.mock('next/navigation');
 
 jest.mock("lucide-react", () => ({

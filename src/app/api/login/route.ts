@@ -35,15 +35,15 @@ export async function POST(req: NextRequest) {
     // Create JWT token using jose
     const token = await new SignJWT({ userId: user.id, username: user.username })
       .setProtectedHeader({ alg: 'HS256' })
-      .setExpirationTime('7d')
+      .setExpirationTime('30d')
       .sign(JWT_SECRET);
 
-		// set token for 7 days to start with
+		// keep the login for 30 days
 		(await cookies()).set('token', token, {
 			httpOnly: true,
 			secure: process.env.NODE_ENV === 'production',
 			sameSite: 'strict',
-			maxAge: 60 * 60 * 24 * 7, // 7 days
+			maxAge: 60 * 60 * 24 * 30, // 30 days
 			path: '/',
 		});
 		

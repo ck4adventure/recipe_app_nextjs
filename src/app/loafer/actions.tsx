@@ -1,4 +1,5 @@
 'use server'
+import { requireUser } from '@/app/_lib/requireUser';
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
 import { CREATE_DOUGH, CREATE_LEAVEN, UPDATE_DOUGH_SALT_TIME, UPDATE_DOUGH_END_TIME, FINISH_LEAVEN } from '../_lib/sqlQueriesLoafer'
@@ -38,6 +39,7 @@ const doughSchema = z.object({
 
 
 export async function createStartedLeaven(formData: LeavenFormData) {
+	await requireUser()
 	let id
 	try {
 
@@ -62,6 +64,7 @@ export async function createStartedLeaven(formData: LeavenFormData) {
 }
 
 export const finishLeaven = async (id: number, time: string, temp: number | null) => {
+	await requireUser()
 	const result = await FINISH_LEAVEN(id, time, temp)
 	if (result) {
 		// Revalidate the page to fetch the latest data
@@ -73,6 +76,7 @@ export const finishLeaven = async (id: number, time: string, temp: number | null
 }
 
 export const createDough = async (formData: DoughFormData) => {
+	await requireUser()
 	let id
 	try {
 		const vf = doughSchema.safeParse({ ...formData })
@@ -94,6 +98,7 @@ export const createDough = async (formData: DoughFormData) => {
 }
 
 export const updateDoughSaltTime = async (id: number, time: string) => {
+	await requireUser()
 	const result = await UPDATE_DOUGH_SALT_TIME(id, time);
 	if (result) {
 		revalidatePath(`/loafer/dough/${id}`)
@@ -101,6 +106,7 @@ export const updateDoughSaltTime = async (id: number, time: string) => {
 }
 
 export const updateDoughEndTime = async (id: number, time: string) => {
+	await requireUser()
 	const result = await UPDATE_DOUGH_END_TIME(id, time);
 	if (result) {
 		revalidatePath(`/loafer/dough/${id}`)

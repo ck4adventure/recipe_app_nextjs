@@ -1,4 +1,5 @@
 'use server'
+import { requireUser } from '@/app/_lib/requireUser';
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
 import { CREATE_NEW_RECIPE, ADD_RECIPE_INGRS } from '../_lib/sqlQueriesChef'
@@ -6,6 +7,7 @@ import { revalidatePath } from 'next/cache';
 import { RecipeFormSchema } from '../_ui/chef/recipe_form';
 
 export async function createChefsRecipe(formData: z.infer<typeof RecipeFormSchema>) {
+	await requireUser()
 	let slug
 	try {
 		// console.log("form data received: ", formData);

@@ -1,4 +1,4 @@
-'use server'
+import 'server-only';
 import { sql } from '@vercel/postgres';
 
 export const GET_AUTHORS = async () => {
