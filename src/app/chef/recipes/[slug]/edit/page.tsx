@@ -4,7 +4,8 @@ import { GET_CHEFS_RECIPE_BY_SLUG } from "@/app/_lib/sqlQueriesChef";
 
 
 
-export default async function Page({ params }: { params: { slug: string } }) {
+export default async function Page(props: { params: Promise<{ slug: string }> }) {
+	const params = await props.params
 	// fetch ingr and list all properties
 	const recipe = await GET_CHEFS_RECIPE_BY_SLUG(params.slug);
 	if (!recipe) {

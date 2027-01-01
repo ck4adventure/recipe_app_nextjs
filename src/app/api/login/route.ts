@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
       .sign(JWT_SECRET);
 
 		// set token for 7 days to start with
-		cookies().set('token', token, {
+		(await cookies()).set('token', token, {
 			httpOnly: true,
 			secure: process.env.NODE_ENV === 'production',
 			sameSite: 'strict',

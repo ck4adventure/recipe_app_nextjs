@@ -6,7 +6,8 @@ import { ChefsRecipeCard } from "@/app/_ui/chefs_recipes/chefs_recipe_card";
 
 
 
-export default async function Page({ params }: { params: { slug: string } }) {
+export default async function Page(props: { params: Promise<{ slug: string }> }) {
+	const params = await props.params
 	// fetch ingr and list all properties
 	const recipe: any = await GET_CHEFS_RECIPE_BY_SLUG(params.slug);
 

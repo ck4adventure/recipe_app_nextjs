@@ -17,7 +17,8 @@ interface TransformedComponents {
 	[key: string]: RecipeComponent[];
 }
 
-export default async function Page({ params }: { params: { slug: string } }) {
+export default async function Page(props: { params: Promise<{ slug: string }> }) {
+	const params = await props.params
 	// Fetch product 
 	let product: any = await GET_PRODUCT_BY_SLUG(params.slug);
 	if (!product) {

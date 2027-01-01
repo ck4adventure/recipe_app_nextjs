@@ -11,7 +11,7 @@ import AddRecipeButtonSquare from '@/app/_ui/recipes/add_recipe_button_square';
  
  
 export async function generateMetadata(
-  { params }:{ params: { slug: string } },
+  { params }: { params: Promise<{ slug: string }> },
   parent: ResolvingMetadata
 ): Promise<Metadata> {
   // read route params
@@ -30,7 +30,8 @@ export async function generateMetadata(
 
 
 // RecipeDetailPage should fetch the recipe by id
-export default async function Page({ params }: { params: { slug: string } }) {
+export default async function Page(props: { params: Promise<{ slug: string }> }) {
+	const params = await props.params
 	const recipe = await GET_RECIPE_BY_SLUG(params.slug) as unknown as Recipe;
 
 
