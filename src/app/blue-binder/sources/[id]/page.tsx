@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 
 
 // Source Detail Page should show the source, a list of recipes and authors
-export default async function Page({ params }: { params: { id: number } }) {
+export default async function Page(props: { params: Promise<{ id: number }> }) {
+	const params = await props.params
 	const sourceId = Number(params.id);
 	if (Number.isNaN(sourceId)) notFound();
 

@@ -1,3 +1,5 @@
+'use server'
+
 import { CREATE_AUTHOR, GET_AUTHORS } from "@/app/_lib/sqlQueriesRecipes";
 import { revalidatePath } from "next/cache";
 

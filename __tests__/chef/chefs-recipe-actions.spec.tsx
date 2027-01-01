@@ -1,3 +1,6 @@
+/**
+ * @jest-environment node
+ */
 // tests next.js actions for chefs/recipe pages
 import { createChefsRecipe } from '@/app/chef/actions';
 import { CREATE_NEW_RECIPE, ADD_RECIPE_INGRS } from '@/app/_lib/sqlQueriesChef';
